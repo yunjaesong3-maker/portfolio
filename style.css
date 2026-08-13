@@ -3,11 +3,12 @@
    ✏️ 색이나 폰트를 바꾸고 싶으면 이 블록만 수정하면 전체에 반영됩니다.
    ============================================================ */
 :root {
-  --paper: #f5f6f7;
+  --paper: #f4f6f3;
   --card: #ffffff;
   --ink: #16171b;
   --ink-muted: #5b616b;
-  --accent: #2f7a52;
+  --accent: #1d9a5b;
+  --accent-tint: color-mix(in srgb, var(--accent) 8%, var(--paper));
   --hairline: #d9dbe0;
   --hairline-strong: #16171b;
   --amber: #9c6f12;
@@ -26,22 +27,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #15161a;
+    --paper: #141815;
     --card: #1b1e23;
     --ink: #e8eaed;
     --ink-muted: #9aa0ab;
-    --accent: #6fce97;
+    --accent: #4fdb94;
+    --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
     --hairline: #2e3138;
     --hairline-strong: #e8eaed;
     --amber: #e0a83f;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #15161a;
+  --paper: #141815;
   --card: #1b1e23;
   --ink: #e8eaed;
   --ink-muted: #9aa0ab;
-  --accent: #6fce97;
+  --accent: #4fdb94;
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
   --hairline: #2e3138;
   --hairline-strong: #e8eaed;
   --amber: #e0a83f;
@@ -67,6 +70,12 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 브랜드 스트라이프 ---------- */
+.brand-stripe {
+  height: 4px;
+  background: var(--accent);
+}
 
 /* ---------- 상단 네비게이션 ---------- */
 .topnav {
@@ -130,9 +139,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   grid-template-columns: 190px 1fr;
   gap: 32px;
   align-items: stretch;
-  padding-bottom: 36px;
+  padding: 28px;
   margin-bottom: 8px;
-  border-bottom: 2px solid var(--hairline-strong);
+  background: var(--accent-tint);
+  border-radius: 10px;
+  border-bottom: none;
 }
 .avatar {
   width: 100%;
@@ -141,7 +152,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--card);
-  border: 1px solid var(--hairline);
+  border: 2px solid var(--accent);
 }
 .id-name {
   font-family: var(--serif);
@@ -178,7 +189,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .info-value a:hover { color: var(--accent); }
 
 @media (max-width: 560px) {
-  .id-card { grid-template-columns: 110px 1fr; gap: 18px; }
+  .id-card { grid-template-columns: 110px 1fr; gap: 18px; padding: 18px; }
   .avatar { min-height: 140px; }
   .id-name { font-size: 1.5rem; }
 }
@@ -195,7 +206,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   font-size: 1.15rem;
   margin: 0 0 4px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--hairline-strong);
+  border-bottom: 2px solid var(--accent);
 }
 
 /* ---------- 표 형태 로우 (라벨 | 내용 | 기간) ---------- */
